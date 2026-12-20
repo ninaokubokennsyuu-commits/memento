@@ -108,6 +108,13 @@
 .auth-msg.ok{background:#eef5ea;color:#46613f}
 .auth-msg.ng{background:#fbeeee;color:#9a3d3d}
 #logoutBtn{color:#8f6847}
+.auth-google-wrap{margin-top:14px}
+.auth-or{display:flex;align-items:center;gap:12px;color:#a69b8d;font-size:12px;margin:13px 0}
+.auth-or:before,.auth-or:after{content:"";height:1px;background:#e9dfd2;flex:1}
+.auth-google-btn{width:100%;min-height:50px;border:1px solid #ded8cf;border-radius:35px;background:#fff;color:#49433d;display:flex;align-items:center;justify-content:center;gap:12px;font-size:15px;box-shadow:0 4px 12px #55402a0b}
+.auth-google-btn:hover{background:#faf8f4}
+.auth-google-btn:disabled{opacity:.6;cursor:wait}
+.google-g{font:bold 21px Arial,sans-serif;color:#4285f4}
 </style>
 </head>
 <body>
@@ -157,6 +164,10 @@
 <div class="auth-field" id="authEmailWrap"><label for="authEmail">メールアドレス</label><input id="authEmail" type="email" autocomplete="email" inputmode="email"></div>
 <div class="auth-field" id="authPassWrap"><label for="authPass" id="authPassLabel">パスワード</label><input id="authPass" type="password" autocomplete="current-password"><label class="auth-show"><input type="checkbox" id="authShow">パスワードを表示する</label></div>
 <button class="btn auth-submit" id="authSubmit" type="button">ログイン</button>
+<div id="authGoogleWrap" class="auth-google-wrap">
+  <div class="auth-or"><span>または</span></div>
+  <button class="auth-google-btn" id="authGoogleBtn" type="button"><span class="google-g" aria-hidden="true">G</span>Googleでログイン</button>
+</div>
 <div class="auth-msg" id="authMsg" aria-live="polite"></div>
 <div class="auth-links" id="authLinks"></div>
 </div>
@@ -366,6 +377,7 @@ function setMode(m){
     recover:{t:'新しいパスワード',b:'パスワードを変更する',email:false,pass:true,pl:'新しいパスワード(8文字以上)',ac:'new-password',links:[]}
   }[m];
   $('authTitle').textContent=cfg.t;$('authSubmit').textContent=cfg.b;
+  $('authGoogleWrap').style.display=(m==='login'||m==='signup')?'':'none';
   $('authEmailWrap').style.display=cfg.email?'':'none';
   $('authPassWrap').style.display=cfg.pass?'':'none';
   $('authPassLabel').textContent=cfg.pl;$('authPass').setAttribute('autocomplete',cfg.ac||'off');
@@ -383,6 +395,21 @@ if(!window.supabase){bootDone();showOverlay(true);setMode('login');showMsg('準�
 var sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 window.mementoSb=sb;
 $('authShow').addEventListener('change',function(e){$('authPass').type=e.target.checked?'text':'password'});
+$('authGoogleBtn').addEventListener('click',async function(){
+  var btn=$('authGoogleBtn');
+  btn.disabled=true;
+  showMsg('Googleログイン画面を開いています…',true);
+  try{
+    var result=await sb.auth.signInWithOAuth({
+      provider:'google',
+      options:{redirectTo:location.origin+location.pathname}
+    });
+    if(result.error)throw result.error;
+  }catch(e){
+    showMsg(errText(e),false);
+    btn.disabled=false;
+  }
+});
 setMode('login');
 sb.auth.getSession().then(function(r){bootDone();if(mode!=='recover')showOverlay(!(r.data&&r.data.session))},function(){bootDone();showOverlay(true)});
 sb.auth.onAuthStateChange(function(ev,session){
