@@ -86,6 +86,29 @@
 @media(max-width:600px){.album-preview-grid{grid-template-columns:1fr}.album-preview-card img{height:230px}}
 
 .letter-status-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.letter-status-grid .panel{margin:0;padding:14px;text-align:center}.letter-status-grid p{font-size:13px;color:#817a72;margin:8px 0 0}#letterWriterArea textarea{width:100%;padding:14px;border:1px solid #e5d9c6;border-radius:12px;background:#fffdf8;line-height:1.8;min-height:150px}#letterWriterArea textarea:disabled{opacity:.8;background:#f4f0e8}@media(max-width:520px){.letter-status-grid{gap:7px}.letter-status-grid .panel{padding:10px;font-size:13px}}
+
+.auth-legal{margin-top:6px;font-size:11px;line-height:1.7;color:#8b7d6b}
+.auth-legal button,.footer-legal button{border:0;background:transparent;color:#8f6847;text-decoration:underline;text-underline-offset:3px;padding:2px;font-size:inherit;letter-spacing:inherit}
+.footer-legal{margin-top:10px;font:12px "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.05em}
+.legal-overlay{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px;background:#2e251a99}
+.legal-box{position:relative;width:min(640px,100%);max-height:92dvh;display:flex;flex-direction:column;background:#fffdf9;border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 48px #55402a33;overflow:hidden}
+.legal-head{display:flex;align-items:center;gap:8px;padding:14px 56px 12px 16px;border-bottom:1px solid var(--line)}
+.legal-tab{border:1px solid var(--line);background:#fff;color:#6b5f52;border-radius:20px;padding:9px 14px;font-size:13px;min-height:40px}
+.legal-tab.on{background:#8f6847;border-color:#8f6847;color:#fff}
+.legal-x{position:absolute;right:10px;top:8px;width:40px;height:40px;border:0;background:transparent;font-size:28px;line-height:1;color:#8b7d6b}
+.legal-body{padding:18px 20px 26px;overflow:auto;font-size:14px;line-height:1.9;color:var(--ink);-webkit-overflow-scrolling:touch}
+.legal-body h2{font-size:19px;font-weight:400;margin:0 0 4px}
+.legal-body h3{font-size:15px;margin:20px 0 4px;color:#6b5236}
+.legal-body p,.legal-body ul,.legal-body ol{margin:4px 0}
+.legal-body ul,.legal-body ol{padding-left:1.4em}
+.legal-date{font-size:12px;color:var(--muted)}
+.legal-close{display:block;margin:18px auto 0;min-width:140px}
+
+.btn.danger{background:#9a4b3c;color:#fff;box-shadow:none}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.danger-zone h3{color:#8a4638}
+.withdraw-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.withdraw-actions .btn{flex:1;min-width:120px}
 </style>
 <style id="memento-auth-style">
 .auth-overlay{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto;background:radial-gradient(ellipse at 50% 30%,#f4dfbd 0,#f8eee0 38%,#fbf8f2 75%)}
@@ -136,10 +159,11 @@
 <div class="panel" style="margin-top:20px"><h3>アルバムのデザインを選ぶ</h3><div class="design-options"><button class="design-option selected" data-design="classic"><div class="swatch classic">MEMENTO</div><b>クラシック</b><div class="hint">ネイビー × ゴールド</div></button><button class="design-option" data-design="photo"><div class="swatch photo">OUR DAYS</div><b>フォトブック</b><div class="hint">サンドベージュ × ホワイト</div></button><button class="design-option" data-design="diary"><div class="swatch diary">dear us</div><b>ダイアリー</b><div class="hint">セージ × 生成り</div></button></div><p class="hint" id="designHint">ネイビーの表紙にゴールドの箔押し。記念品のような一冊。</p></div>
 <div class="cards"><article class="card"><h3>1年間ありがとうの手紙</h3><p>1年間の感謝を、ふたりがそれぞれ相手に直接メッセージで届けます。</p><button class="btn secondary" onclick="openThankYouLetters()">封を開く</button></article><article class="card"><h3>アルバムをひらく</h3><p>12か月分の投稿写真をすべて使い、月ごとにページへ配置します。</p><button class="btn secondary" onclick="openAlbum()">ページをめくる</button></article></div></div></section>
 <section id="settings" class="page"><div class="wrap"><div class="pagehead"><div class="eyebrow">MAKE IT YOURS</div><h1>ふたりの設定</h1><p class="lead">あなたの名前とふたりの記念日を登録しましょう。(パートナーの名前は相手が、記念日はカップルを作った方が登録します。)</p></div><div class="panel"><div class="split"><div class="field"><label>あなたの名前</label><input id="myName" type="text" placeholder="例：Mika"></div><div class="field"><label>パートナーの名前</label><input id="partnerName" type="text" placeholder="例：Ren"></div></div><div class="field"><label>ふたりの記念日</label><input id="anniversary" type="date"></div><button class="btn" onclick="saveSettings()">設定を保存する</button></div>
-<div class="panel"><h3>パートナーを招待する</h3><p class="hint">パートナーは、招待コードを入力して参加します。</p><input id="inviteUrl" type="hidden"></div></div></section>
+<div class="panel"><h3>パートナーを招待する</h3><p class="hint">パートナーは、招待コードを入力して参加します。</p><input id="inviteUrl" type="hidden"></div>
+<div class="panel danger-zone"><h3>退会する</h3><p class="hint">退会すると、あなたの写真・コメント・手紙・ログイン情報がすべて削除されます。元に戻すことはできません。パートナーの写真と手紙は、そのまま残ります。</p><button type="button" class="btn secondary" id="withdrawOpenBtn">退会の手続きへ</button></div></div></section>
 </main>
 <div class="modal" id="modal"><div class="modalbox"><button class="close" onclick="closeModal()">×</button><div id="modalContent"></div></div></div>
-<div class="reminder-pop" id="reminderPop" role="dialog" aria-label="リマインダー設定"><button class="x" aria-label="閉じる" onclick="closeReminderPop()">×</button><h3>今月末のリマインダー</h3><p>毎月末に「今月の思い出を投稿しよう」とお知らせします。Googleカレンダーに設定しませんか？</p><button class="btn" onclick="addGoogleReminder()">Googleカレンダーに設定する</button></div><footer class="footer">MEMENTO · KEEP YOUR YEAR, KEEP YOUR LOVE</footer><div class="toast" id="toast"></div>
+<div class="reminder-pop" id="reminderPop" role="dialog" aria-label="リマインダー設定"><button class="x" aria-label="閉じる" onclick="closeReminderPop()">×</button><h3>今月末のリマインダー</h3><p>毎月末に「今月の思い出を投稿しよう」とお知らせします。Googleカレンダーに設定しませんか？</p><button class="btn" onclick="addGoogleReminder()">Googleカレンダーに設定する</button></div><footer class="footer">MEMENTO · KEEP YOUR YEAR, KEEP YOUR LOVE<div class="footer-legal"><button type="button" onclick="openLegal('terms')">利用規約</button>　·　<button type="button" onclick="openLegal('privacy')">プライバシーポリシー</button></div></footer><div class="toast" id="toast"></div>
 <div class="auth-overlay" id="coupleOverlay" style="display:none;z-index:90" role="dialog" aria-label="カップルの設定">
 <div class="auth-box">
 <div class="auth-logo">MEMENTO</div>
@@ -170,6 +194,7 @@
 </div>
 <div class="auth-msg" id="authMsg" aria-live="polite"></div>
 <div class="auth-links" id="authLinks"></div>
+<p class="auth-legal">登録・ログインすると、<button type="button" onclick="openLegal('terms')">利用規約</button>と<button type="button" onclick="openLegal('privacy')">プライバシーポリシー</button>に同意したものとみなされます。</p>
 </div>
 </div>
 <script>
@@ -500,10 +525,10 @@ function renderInvitePanel(){
   panel.id='invitePanelReal';
   var c=window.mementoCouple;
   if(!c){panel.innerHTML='';return}
-  var full=c.members>=2;
+  var full=c.members>=2;var closed=String(c.code||'').indexOf('closed-')===0;
   panel.innerHTML='<h3>パートナーを招待する</h3>'+
-   '<p class="hint">'+(full?'ふたりがそろいました。♡':'パートナーの参加を待っています。(参加者 '+c.members+'/2人)')+'</p>'+
-   (full?'':'<div class="field"><label>招待コード</label><input id="inviteCodeShow" type="text" readonly value="'+esc(c.code)+'" style="font-size:20px;letter-spacing:.2em;text-align:center"></div>'+
+   '<p class="hint">'+(full?'ふたりがそろいました。♡':closed?'パートナーが退会したため、新しい参加は受け付けていません。':'パートナーの参加を待っています。(参加者 '+c.members+'/2人)')+'</p>'+
+   ((full||closed)?'':'<div class="field"><label>招待コード</label><input id="inviteCodeShow" type="text" readonly value="'+esc(c.code)+'" style="font-size:20px;letter-spacing:.2em;text-align:center"></div>'+
    '<button class="btn secondary" type="button" id="inviteCopyBtn" style="min-height:48px">招待コードをコピー</button>'+
    '<p class="hint" style="margin-top:14px">このコードを、パートナーだけにLINEなどで送ってください。相手は、ログイン後に「招待コードで参加する」へ入力します。</p>');
   var b=$('inviteCopyBtn');
@@ -1023,6 +1048,273 @@ showAlbumPreview=function(){
    '<p class="hint" style="text-align:center">※実際の写真とひとことは、開封日まで、相手には見えません。<br>※どちらかが投稿しなかった月は、投稿した1人分だけが表示されます。</p>'+
    '<button class="btn secondary" onclick="closeModal()">閉じる</button>');
 };
+})();
+</script>
+
+<div class="legal-overlay" id="legalOverlay" style="display:none" role="dialog" aria-modal="true" aria-label="利用規約・プライバシーポリシー">
+<div class="legal-box">
+<div class="legal-head"><button type="button" class="legal-tab" id="legalTabTerms" onclick="openLegal('terms')">利用規約</button><button type="button" class="legal-tab" id="legalTabPrivacy" onclick="openLegal('privacy')">プライバシーポリシー</button></div>
+<button type="button" class="legal-x" aria-label="閉じる" onclick="closeLegal()">×</button>
+<div class="legal-body" id="legalBody"></div>
+</div>
+</div>
+
+<template id="legalTermsTpl">
+<h2>利用規約</h2>
+<p class="legal-date">制定日：2026年12月21日</p>
+<h3>第1条（適用）</h3>
+<p>この利用規約は、カップル向け思い出保存サービス「MEMENTO」（以下「本サービス」）の利用条件を定めるものです。本サービスを利用した時点で、この規約に同意したものとみなします。</p>
+<h3>第2条（サービスの内容）</h3>
+<p>本サービスは、カップルが1年間、毎月、写真とコメントを投稿して保存し、1年後に12か月分のアルバムと「1年間ありがとうの手紙」を、ふたりで開封できるWebサービスです。相手の写真・コメントは、開封日まで相手には表示されません。</p>
+<h3>第3条（アカウント）</h3>
+<ol>
+<li>Googleアカウント、またはメールアドレスとパスワードで登録します。</li>
+<li>登録する情報は正確に入力し、ログインに必要な情報は、ご自身で管理してください。</li>
+<li>アカウントや招待コードを、他の人に譲ったり貸したりしないでください。</li>
+<li>18歳未満の方は、保護者の同意を得てご利用ください。</li>
+</ol>
+<h3>第4条（投稿内容）</h3>
+<ol>
+<li>写真・コメント・手紙の権利は、投稿した方にあります。</li>
+<li>運営者は、本サービスの提供（保存・表示・開封）に必要な範囲でのみ、投稿内容を取り扱います。</li>
+<li>他の人の権利（著作権・肖像権・プライバシーなど）を侵害する内容は、投稿しないでください。</li>
+</ol>
+<h3>第5条（禁止事項）</h3>
+<ul>
+<li>法令や公序良俗に反する行為</li>
+<li>他の人の権利や名誉を傷つける行為</li>
+<li>わいせつ、暴力的、または不快感を与える内容の投稿</li>
+<li>他の人になりすます行為</li>
+<li>他の利用者の招待コードを推測して、カップルへの参加を試みる行為</li>
+<li>不正アクセス、サービスに過度な負荷をかける行為、その他、サービスの運営を妨げる行為</li>
+<li>その他、運営者が不適切と判断する行為</li>
+</ul>
+<h3>第6条（運営者の対応）</h3>
+<p>禁止事項に当たる行為があった場合、運営者は、事前の通知なく、投稿の削除や利用の停止を行うことがあります。</p>
+<h3>第7条（開封日と手紙）</h3>
+<ol>
+<li>開封日は、カップルを作成した日の1年後に自動で設定され、利用者が変更することはできません。</li>
+<li>「1年間ありがとうの手紙」は、ふたりとも提出するまで、相手には表示されません。片方が提出しない場合は、開封できないことがあります。</li>
+<li>運営者は、開封日の変更や、開封前の内容の開示には、原則として応じません。</li>
+</ol>
+<h3>第8条（サービスの変更・停止・終了）</h3>
+<p>本サービスは無料で提供しています。運営者は、事前の通知なく、内容の変更や一時的な停止を行うことがあります。また、外部サービスの制限や障害により、一時的に使えなくなることがあります。サービスを終了する場合は、できる限り事前にお知らせし、データを保存する期間を設けるよう努めます。</p>
+<h3>第9条（データの保存について）</h3>
+<p>運営者はデータの保存に注意を払いますが、データの消失や破損が起きないことを保証するものではありません。大切な写真は、お手元にも保管してください。</p>
+<h3>第10条（免責）</h3>
+<ol>
+<li>本サービスは、現状のまま提供します。</li>
+<li>運営者に故意または重大な過失がある場合を除き、本サービスの利用によって生じた損害について、運営者は責任を負いません。ただし、法令により責任を負う場合は、この限りではありません。</li>
+<li>利用者どうしのトラブルは、当事者の間で解決してください。</li>
+</ol>
+<h3>第11条（退会とデータの削除）</h3>
+<ol>
+<li>設定画面の「退会する」から、いつでも退会できます。</li>
+<li>退会すると、あなたの写真・コメント・手紙・ログイン情報が削除され、元に戻せません。パートナーの写真と手紙は、そのまま残ります。</li>
+<li>あなたが退会すると、そのカップルに、新しい人が参加することはできなくなります。</li>
+<li>退会ボタンが使えない場合は、下記のお問い合わせ先へご連絡ください。ご本人であることを確認したうえで、合理的な期間内に対応します。</li>
+</ol>
+<h3>第12条（規約の変更）</h3>
+<p>運営者は、必要に応じて、この規約を変更することがあります。変更後に本サービスを利用した場合は、変更後の規約に同意したものとみなします。</p>
+<h3>第13条（準拠法・管轄）</h3>
+<p>この規約は日本法に従います。本サービスに関して争いが生じた場合は、日本の裁判所で解決するものとします。</p>
+<h3>運営者・お問い合わせ</h3>
+<p>運営者：MEMENTO運営者（個人）<br>お問い合わせ：<span class="legal-contact"></span></p>
+<button type="button" class="btn secondary legal-close" onclick="closeLegal()">閉じる</button>
+</template>
+
+<template id="legalPrivacyTpl">
+<h2>プライバシーポリシー</h2>
+<p class="legal-date">制定日：2026年12月21日</p>
+<p>MEMENTO（以下「本サービス」）の運営者は、利用者の個人情報を、次のとおり取り扱います。</p>
+<h3>1. 取得する情報</h3>
+<ul>
+<li>ログイン情報：メールアドレス、パスワード。Googleでログインした場合は、Googleから提供されるメールアドレスなどの基本情報。パスワードは、運営者が読めない形で、認証サービスに保管されます。</li>
+<li>設定情報：あなたの名前、パートナーの名前、ふたりの記念日</li>
+<li>投稿内容：写真、コメント、「1年間ありがとうの手紙」</li>
+<li>カップルの情報：招待コード、参加状況、毎月の投稿の有無</li>
+<li>ブラウザへの保存：ログイン状態を保つために、お使いのブラウザに情報を保存します。</li>
+</ul>
+<h3>2. 利用目的</h3>
+<ul>
+<li>ログイン、写真や手紙の保存・表示・開封など、本サービスを提供するため</li>
+<li>本人確認と不正利用の防止のため</li>
+<li>お問い合わせへの対応のため</li>
+<li>不具合の調査と、サービスの改善のため</li>
+<li>規約に違反する行為への対応のため</li>
+</ul>
+<h3>3. 外部サービスの利用と第三者への提供</h3>
+<p>運営者は、法令に基づく場合を除き、ご本人の同意なく、個人情報を第三者に提供しません。ただし、本サービスの提供のために、次の外部サービスを利用しており、データはこれらの事業者のサーバーに保存・処理されます。</p>
+<ul>
+<li>Supabase：データベース、認証、写真の保存</li>
+<li>Cloudflare：サイトの配信</li>
+<li>Google：「Googleでログイン」の機能</li>
+<li>GitHub：サイトのプログラムの保管（個人情報は含みません）</li>
+</ul>
+<p>これらの事業者のサーバーは、海外にある場合があります。詳しくは、各事業者のプライバシーポリシーをご確認ください。</p>
+<h3>4. 運営者による閲覧</h3>
+<p>運営者は、通常、投稿された写真・コメント・手紙の内容を見ません。ただし、運営者は、技術的には管理画面からデータにアクセスできる立場にあります。そのため、不具合の調査、ご本人からのご依頼への対応、禁止事項への対応、法令に基づく場合に限り、必要最小限の範囲で確認することがあります。</p>
+<h3>5. ふたりの間での共有</h3>
+<p>投稿された内容は、そのカップルの中でのみ扱われ、他のカップルには表示されない設計です。相手の写真・コメント・手紙は、開封日（カップル作成日の1年後）まで、また手紙は、ふたりが提出するまで、相手には表示されません。写真は、非公開の保存領域に保管されます。</p>
+<h3>6. 安全管理</h3>
+<p>通信の暗号化や、アクセスの制限など、合理的な安全対策を行います。ただし、完全な安全性を保証するものではありません。</p>
+<h3>7. 保存期間</h3>
+<p>退会されるまで、本サービスの提供のために保存します。設定画面の「退会する」を押すと、あなたの写真・コメント・手紙・ログイン情報を削除します。パートナーの写真と手紙は残ります。サービスを終了する場合は、お知らせのうえ、データを削除します。</p>
+<h3>8. 開示・訂正・削除のご請求</h3>
+<p>ご自身の情報の開示、訂正、削除を希望される場合は、下記のお問い合わせ先へご連絡ください。ご本人であることを確認したうえで、法令に従って対応します。</p>
+<h3>9. 18歳未満の方へ</h3>
+<p>18歳未満の方は、保護者の同意を得てご利用ください。</p>
+<h3>10. このポリシーの変更</h3>
+<p>必要に応じて、このポリシーを変更することがあります。変更後の内容は、このページに掲載します。</p>
+<h3>運営者・お問い合わせ</h3>
+<p>運営者：MEMENTO運営者（個人）<br>お問い合わせ：<span class="legal-contact"></span></p>
+<button type="button" class="btn secondary legal-close" onclick="closeLegal()">閉じる</button>
+</template>
+
+<script id="memento-legal-script">
+(function(){
+  /* 運営者の連絡先メールアドレス。公開前に、ここを実際のアドレスに書き換えてください。 */
+  var CONTACT_EMAIL='（運営者のメールアドレスを入れてください）';
+  var ov=document.getElementById('legalOverlay'),bd=document.getElementById('legalBody');
+  var tabT=document.getElementById('legalTabTerms'),tabP=document.getElementById('legalTabPrivacy');
+  var prevOverflow='',opened=false;
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function fillContact(root){
+    var html=CONTACT_EMAIL.indexOf('@')>0?'<a href="mailto:'+esc(CONTACT_EMAIL)+'">'+esc(CONTACT_EMAIL)+'</a>':esc(CONTACT_EMAIL);
+    var list=root.querySelectorAll('.legal-contact');
+    for(var i=0;i<list.length;i++)list[i].innerHTML=html;
+  }
+  window.openLegal=function(which){
+    which=which==='privacy'?'privacy':'terms';
+    var tpl=document.getElementById(which==='privacy'?'legalPrivacyTpl':'legalTermsTpl');
+    bd.innerHTML='';
+    bd.appendChild(tpl.content.cloneNode(true));
+    fillContact(bd);
+    bd.scrollTop=0;
+    tabT.className='legal-tab'+(which==='terms'?' on':'');
+    tabP.className='legal-tab'+(which==='privacy'?' on':'');
+    if(!opened){prevOverflow=document.body.style.overflow;opened=true}
+    document.body.style.overflow='hidden';
+    ov.style.display='flex';
+  };
+  window.closeLegal=function(){
+    ov.style.display='none';
+    if(opened){document.body.style.overflow=prevOverflow;opened=false}
+    var h=location.hash;
+    if(h==='#terms'||h==='#privacy'){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  };
+  ov.addEventListener('click',function(e){if(e.target===ov)window.closeLegal()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.style.display!=='none')window.closeLegal()});
+  function fromHash(){
+    if(location.hash==='#terms')window.openLegal('terms');
+    else if(location.hash==='#privacy')window.openLegal('privacy');
+  }
+  window.addEventListener('hashchange',fromHash);
+  fromHash();
+})();
+</script>
+
+<div class="legal-overlay" id="withdrawOverlay" style="display:none;z-index:2100" role="dialog" aria-modal="true" aria-label="退会の確認">
+<div class="legal-box">
+<div class="legal-body" id="withdrawBody">
+<div id="withdrawStep1">
+<h2>退会の確認</h2>
+<p>退会すると、次のとおりになります。<strong>元に戻すことはできません。</strong></p>
+<ul>
+<li>あなたの写真・コメント・手紙・ログイン情報が、すべて削除されます。</li>
+<li>あなたの内容は、アルバムにも表示されなくなります。</li>
+</ul>
+<p id="withdrawNote"></p>
+<p>本当に退会する場合は、下の欄に「退会」と入力してください。</p>
+<div class="auth-field"><input id="withdrawConfirm" type="text" autocomplete="off" placeholder="退会" aria-label="確認のため退会と入力"></div>
+<div id="withdrawMsg" class="auth-msg" aria-live="polite"></div>
+<div class="withdraw-actions"><button type="button" class="btn secondary" id="withdrawCancel">やめる</button><button type="button" class="btn danger" id="withdrawGo" disabled>退会する</button></div>
+</div>
+<div id="withdrawDone" style="display:none">
+<h2>退会が完了しました</h2>
+<p>ご利用ありがとうございました。</p>
+<button type="button" class="btn legal-close" id="withdrawBye">閉じる</button>
+</div>
+</div>
+</div>
+</div>
+<script id="memento-withdraw-script">
+(function(){
+  var BUCKET='memento-photos';
+  var $=function(id){return document.getElementById(id)};
+  var ov=$('withdrawOverlay'),openBtn=$('withdrawOpenBtn'),input=$('withdrawConfirm'),go=$('withdrawGo'),cancel=$('withdrawCancel'),msgBox=$('withdrawMsg');
+  if(!ov||!openBtn)return;
+  var busy=false,prevOverflow='';
+  function msg(t,kind){msgBox.textContent=t||'';msgBox.className='auth-msg'+(t&&kind?' '+kind:'')}
+  function show(on){
+    ov.style.display=on?'flex':'none';
+    if(on){prevOverflow=document.body.style.overflow;document.body.style.overflow='hidden'}
+    else{document.body.style.overflow=prevOverflow}
+  }
+  function openDlg(){
+    var c=window.mementoCouple;
+    $('withdrawStep1').style.display='';$('withdrawDone').style.display='none';
+    input.value='';input.disabled=false;go.disabled=true;cancel.disabled=false;msg('');
+    var note=$('withdrawNote');
+    if(c&&c.members>=2)note.textContent='パートナーの写真と手紙は、そのまま残ります。ただし、手紙は、ふたりがそろわないと開封できなくなります。また、このカップルに、新しい人は参加できなくなります。';
+    else note.textContent='パートナーがいない（または、すでに退会している）ため、このカップルのデータも、すべて削除されます。';
+    show(true);
+  }
+  function closeDlg(){if(busy)return;show(false)}
+  openBtn.addEventListener('click',openDlg);
+  cancel.addEventListener('click',closeDlg);
+  input.addEventListener('input',function(){go.disabled=busy||input.value.trim()!=='退会'});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov.style.display!=='none')closeDlg()});
+  $('withdrawBye').addEventListener('click',function(){location.reload()});
+
+  async function remainingFiles(client,folder){
+    var ls=await client.storage.from(BUCKET).list(folder,{limit:1000});
+    if(ls.error)throw ls.error;
+    return (ls.data||[]).filter(function(f){return f&&f.name&&f.id});
+  }
+  async function run(){
+    var client=window.mementoSb;
+    if(!client){msg('準備ができていません。ページを再読み込みしてください。','ng');return}
+    busy=true;go.disabled=true;cancel.disabled=true;input.disabled=true;
+    var step=0;
+    try{
+      var sess=await client.auth.getSession();
+      var uid=sess&&sess.data&&sess.data.session&&sess.data.session.user.id;
+      if(!uid)throw new Error('login');
+      var c=window.mementoCouple;
+      var paths=[],folder=null;
+      if(c&&c.id){
+        step=1;msg('写真を確認しています…');
+        folder=c.id+'/'+uid;
+        var rows=await client.from('monthly_posts').select('photo_path').eq('author_id',uid).eq('couple_id',c.id);
+        if(rows.error)throw rows.error;
+        (rows.data||[]).forEach(function(r){if(r.photo_path&&paths.indexOf(r.photo_path)<0)paths.push(r.photo_path)});
+        (await remainingFiles(client,folder)).forEach(function(f){var p=folder+'/'+f.name;if(paths.indexOf(p)<0)paths.push(p)});
+      }
+      step=2;msg('あなたの投稿を削除しています…');
+      var r1=await client.rpc('withdraw_clear_my_posts');
+      if(r1.error)throw r1.error;
+      if(paths.length){
+        step=3;msg('写真のファイルを削除しています…');
+        var rm=await client.storage.from(BUCKET).remove(paths);
+        if(rm.error)throw rm.error;
+        if(folder&&(await remainingFiles(client,folder)).length)throw new Error('files');
+      }
+      step=4;msg('アカウントを削除しています…');
+      var r2=await client.rpc('withdraw_account');
+      if(r2.error)throw r2.error;
+      window.mementoUserLogout=true;
+      try{await client.auth.signOut({scope:'local'})}catch(e){}
+      window.mementoUserLogout=false;
+      $('withdrawStep1').style.display='none';$('withdrawDone').style.display='';
+      busy=false;
+    }catch(e){
+      busy=false;cancel.disabled=false;input.disabled=false;go.disabled=input.value.trim()!=='退会';
+      var tail=step>=2?'途中で止まりました。もう一度「退会する」を押してください。':'うまくいきませんでした。時間をおいて、もう一度お試しください。';
+      msg(tail+'それでも解決しない場合は、利用規約のお問い合わせ先へご連絡ください。','ng');
+    }
+  }
+  go.addEventListener('click',function(){if(!busy&&input.value.trim()==='退会')run()});
 })();
 </script>
 </body></html>
